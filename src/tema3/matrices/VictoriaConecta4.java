@@ -1,6 +1,7 @@
 package tema3.matrices;
 
 public class VictoriaConecta4 {
+
     /**
      *     Dada una matriz de 6 filas x 7 columnas (char) que representa un tablero
      *     parcialmente lleno de fichas 'X' y 'O' (y '.' para vacío).
@@ -113,6 +114,28 @@ public class VictoriaConecta4 {
             }
         }
 
+        //Comprobar diagonal superior
+        for(int i=3; i < NUM_FILAS; i++) {
+            for (int j = 0; j < NUM_COLUMNAS - 3; j++) {
+                if (tablero[i][j] == tipoFicha && tablero[i-1][j+1] == tipoFicha &&
+                        tablero[i-2][j+2] == tipoFicha && tablero[i-3][j+3] == tipoFicha) {
+                    victoria = true;
+                    break;
+                }
+            }
+        }
+
+        //Comprobar diagonal inferior
+        for(int i=0; i < NUM_FILAS - 3; i++) { //0,1,2
+            for (int j = 0; j < NUM_COLUMNAS - 3; j++) {
+                if (tablero[i][j] == tipoFicha && tablero[i+1][j+1] == tipoFicha &&
+                        tablero[i+2][j+2] == tipoFicha && tablero[i+3][j+3] == tipoFicha) {
+                    victoria = true;
+                    break;
+                }
+            }
+        }
+
         return victoria;
     }
 
@@ -160,6 +183,7 @@ public class VictoriaConecta4 {
 
 
     }
+
 
 
 
