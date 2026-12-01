@@ -1,0 +1,49 @@
+package tema3.cadenas;
+
+public class Ejercicio2 {
+    static boolean sonValidos(String em,String pa){
+        boolean valido=false;
+        int contador=0;
+        if (em.indexOf("@") !=-1 && (em.indexOf(".com")!=-1 || em.indexOf(".es")!=-1)) {
+            if (pa.length()>10){
+                for ( int i=0;i<=pa.length()-1;i++) {
+                    if (Character.isUpperCase(pa.charAt(i))) {
+                        contador++;
+
+                    }
+                    if (contador >= 3) {
+                        if (pa.indexOf("#") != -1 || pa.indexOf("?") != -1 || pa.indexOf("@") != -1 || pa.indexOf("#") != -1
+                                || pa.indexOf("$") != -1 || pa.indexOf("%") != -1 || pa.indexOf("&") != -1) {
+                            valido = true;
+                        }
+                    }
+                }
+
+            }
+        }
+    return valido;
+    }
+    static void main() {
+        /*
+        Haz un metodo boolean sonValidos(String em, String pa)
+        que compruebe que:
+            - El email contiene la @
+            - El email contiene .com o .es
+            - El password tiene que tener una longitud de más de 10 caracteres
+            - El password debe tener al menos 3 mayúsculas
+            - El password debe tener al menos un símbolo de estos (#, ?, @, $, %, &)
+
+            Si no cumple alguna que pinte el mensaje: email o password no válido
+        */
+        boolean valido = false;
+        String email = "javierprofe@gmail.com";
+        String password = "JAVIERprofe1234?";
+
+        valido = sonValidos(email, password);
+        if (valido) {
+            IO.println("El email y la contraseña son válidos.Enhorabuena has iniciado sesión");
+        } else {
+            IO.println("Email o password no válidos");
+        }
+    }
+}
